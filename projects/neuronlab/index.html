@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuronLab - Shriya Edukulla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain personal page, like a friend's text-first site: white paper, black text, blue links.
+   IDEA: a simple index of work; each project reads like a short research note.
+   PICTURE: the project figures themselves, shown plainly with captions.
+   COLOUR and TYPE: white, near-black ink, one link blue; Source Sans 3 throughout, Crimson Pro for the name only.
+   LAYOUT: one narrow column, index of links at top, then one section per project. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#1a1a1a,#e8e8e8);--soft:light-dark(#666666,#a0a0a0);--line:light-dark(#e6e6e6,#2a2a2a);--link:light-dark(#1a56b0,#8ab4f8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.page{max-width:760px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,18px) 48px}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:3px}
+h1{font-family:"Crimson Pro",Georgia,serif;font-weight:600;font-size:clamp(40px,7vw,56px);line-height:1.05;margin:0}
+h2{font-size:22px;font-weight:700;margin:56px 0 14px;line-height:1.2}
+h3{font-size:24px;font-weight:700;margin:0;line-height:1.2}
+h4{font-size:16px;font-weight:700;margin:20px 0 6px}
+p{margin:0 0 14px}
+.sub{font-size:20px;margin:12px 0 4px}
+.muted{color:var(--soft)}
+.contact{margin-top:14px}
+.contact a,.contact span{margin-right:16px;white-space:nowrap}
+ul{margin:0 0 14px;padding-left:20px}li{margin-bottom:6px}
+.index{list-style:none;padding:0;margin:0}
+.index li{margin:0 0 14px}
+.index a{font-weight:600}
+.index .tag{color:var(--soft)}
+section{border-top:1px solid var(--line);padding-top:36px;margin-top:40px}
+.area{color:var(--soft);margin:4px 0 12px;display:block}
+.stats{margin:0 0 6px;padding-left:20px}
+.stats b{font-weight:700}
+figure{margin:20px 0}
+figure .frame{display:block;width:100%;padding:0;border:1px solid var(--line);background:#fff;cursor:zoom-in}
+figure img,figure video{display:block;width:100%;height:auto}
+figure video{background:#000}
+figcaption{font-size:15px;color:var(--soft);margin-top:6px}
+.doclinks{margin-top:16px}
+.doclinks{display:flex;flex-wrap:wrap;column-gap:18px;row-gap:4px}.doclinks a{white-space:nowrap}
+footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;color:var(--soft)}
+footer a{margin-right:16px}
+#lb{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:4vw;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:100%;background:#fff}
+#lb button{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#111;font-size:22px;cursor:pointer}
+.op{margin-top:28px}.opt{font-size:20px;margin:0}
+.back{display:inline-block;margin-bottom:28px;font-weight:600}
+.proj h1{font-family:"Source Sans 3",system-ui,sans-serif;font-weight:700;font-size:clamp(30px,5vw,40px);line-height:1.15}
+.next{border-top:1px solid var(--line);margin-top:48px;padding-top:18px}
+.proj h2{font-size:22px;margin:34px 0 10px}
+.proj h2.first{margin-top:22px}
+</style>
+</head>
+<body>
+<div class="page proj">
+<a class="back" href="../../">← Shriya Edukulla</a>
+
+  <h1>NeuronLab: Returning to the Neuron Basis</h1>
+  <span class="area">Mechanistic interpretability</span>
+  <h2 class="first">Why I did this</h2>
+  <p>Anthropic’s paper <a href="https://alignment.anthropic.com/2026/neuron-basis-theory/">Returning to the Neuron Basis for Interpretability</a> argues that single MLP neurons are more readable than people assumed. Most of them write directions that mean words, a neuron’s push keeps its meaning in later layers, and a fact is recalled through a few dozen neurons that you can read and remove. If that holds, neurons are a cheap and direct way to understand and edit a model.</p>
+  <p>I wanted to test these claims myself instead of just reading them, with tools that could disagree with the paper as easily as agree with it. The paper used 8B to 32B models. I was limited by compute, so I ran everything on a small open model, Qwen3-0.6B, and used Qwen2.5-0.5B as a cross-check.</p>
+  <h2>What it is</h2>
+  <p>NeuronLab is a web app for looking inside a language model one neuron at a time and running the paper’s experiments on it. Every number comes from real forward passes of the model, and every effect is compared with random neurons or random directions of the same size.</p>
+  <h4>Method</h4>
+  <ul>
+    <li><b>Neuron Atlas:</b> all 86,016 neurons (28 layers × 3,072), each with its strongest contexts from 10,000 documents and the words it writes.</li>
+    <li><b>Microscope and Explorer:</b> follow one prompt through every layer and token, then zero, scale or flip any neuron and watch the prediction change.</li>
+    <li><b>J-lens:</b> I fitted the paper’s Jacobian lens on 1,000 WikiText passages on a cloud GPU and used it to read what each neuron writes after later layers transform it, and to score how word-like every neuron is (its J-share).</li>
+    <li><b>Experiment labs:</b> the paper’s polysemanticity tests (including the four Appendix B checks), cross-layer steering, concept facets and factual recall.</li>
+    <li><b>Weight editor:</b> prune or rewrite neurons in the weights, compare against the original model, and undo.</li>
+  </ul>
+  <h2>Results</h2>
+  <h4>1. Do neurons write words?</h4>
+  <ul class="stats">
+    <li><b>Census:</b> across all 86,016 neurons, 15.9% write clearly word-like directions (more than 99% of random directions), 67.0% are in the random range, and 17.1% are below it. The paper reports 19–29%, 56–81% and 1–21%.</li>
+    <li><b>By layer:</b> late layers (20–24) match the paper, with up to 40% word-like neurons and almost none below random. Early and middle layers have more neurons below random than the paper predicts, so this only partly agrees.</li>
+  </ul>
+  <figure><button class="frame" type="button"><img src="../../img/neuronlab_census.jpg" alt="Stacked bars per layer: share of neurons that are high, middle or low J-share; late layers have many more high neurons"></button>
+    <figcaption>J-share of every neuron in Qwen3-0.6B, by layer, against 2,048 random directions per layer. Click to enlarge.</figcaption></figure>
+  <h4>2. Does one neuron do two unrelated jobs?</h4>
+  <ul class="stats">
+    <li><b>Two signs, two concepts:</b> one neuron (L14 n2000) clearly controls magic words when it fires positively (z = 3.7), but its negative side was not significant, so the result is inconclusive.</li>
+    <li><b>One sign, two concepts:</b> the best candidate my scanner found (months and document sections) failed three of the paper’s four checks at full sample size. It looked like one concept, the front matter of documents, not two. Most of the scanner’s other candidates were two halves of a phrase.</li>
+  </ul>
+  <h4>3. Do later layers keep what a neuron writes?</h4>
+  <ul class="stats">
+    <li><b>MLP shrink:</b> the middle layers almost erase only 35 directions in total (median 1 per layer), close to the paper’s 84 on Llama-3.1-8B. What neurons write mostly survives.</li>
+    <li><b>Steering:</b> a neuron that writes “moon” raised “moon” even when injected 20 layers before its own layer. The paper expects that only from “indirect” neurons, and this model had no indirect moon neuron, so the split did not show up.</li>
+    <li><b>Concept facets:</b> neurons that separate “France” from other countries point in more similar directions than random neurons (0.041 vs 0.026), and they form a causal chain: injecting one at layer 9 moves one at layer 21 by z = 141.</li>
+  </ul>
+  <h4>4. How is a fact recalled?</h4>
+  <ul class="stats">
+    <li><b>Removal:</b> replacing 40 neurons (out of 86,016) with their values on made-up book titles made the model stop answering “García” for One Hundred Years of Solitude (p 0.977 → 0.042). Removing 40 random neurons did nothing.</li>
+    <li><b>Spread:</b> “Eiffel Tower → Paris” is spread over more neurons: 60 removals lowered it from 0.945 to 0.227, but Paris stayed the top answer.</li>
+    <li><b>Answer writers:</b> unlike the paper, no single neuron read out the exact answer token. The strongest Paris neurons read “French, 巴黎 (Paris), France”. Two independent methods found the same two neurons (L21 n437 and L23 n2252).</li>
+  </ul>
+  <figure><button class="frame" type="button"><img src="../../img/neuronlab_recall.jpg" alt="Two panels: answer probability falls as the top attributed neurons are removed, while removing the same number of random neurons leaves it flat"></button>
+    <figcaption>Removing the neurons attribution ranks highest (red) against the same number of random neurons from the same layers (grey).</figcaption></figure>
+  <p><b>Overall:</b> the paper’s main ideas held on a 0.6B model: neurons are worth reading, later layers mostly keep what they write, and a few dozen neurons carry a fact. The finer claims did not all transfer: fewer word-like neurons in early layers, no clean direct versus indirect split, and no neurons that write the exact answer. It would be more convincing to rerun this on the paper’s 8B models.</p>
+  <div class="doclinks"><a href="https://github.com/shriya1111/Neuron-interpretability">Code &amp; README</a><a href="https://github.com/shriya1111/Neuron-interpretability/blob/HEAD/docs/guide/08-lab-notebook.md">Lab notebook</a><a href="https://github.com/shriya1111/Neuron-interpretability/blob/HEAD/docs/HOW_TO_TEST.md">How to use the app</a></div>
+
+<p class="next">Next project: <a href="../nose-dive-for-agents/">Nose Dive for Agents</a></p>
+<footer>
+  <a href="https://github.com/shriya1111">GitHub</a><a href="https://x.com/shriyaedu">X</a><a href="https://linkedin.com/in/shriyaedukulla">LinkedIn</a><span>shriyae3@gmail.com</span>
+</footer>
+</div>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Enlarged figure"><button type="button" aria-label="Close">×</button><img alt=""></div>
+
+<script>
+{
+  const lb = document.getElementById('lb');
+  const big = lb.querySelector('img');
+  const close = () => { lb.classList.remove('on'); big.removeAttribute('src'); };
+  for (const b of document.querySelectorAll('figure .frame')) {
+    b.addEventListener('click', () => {
+      const im = b.querySelector('img');
+      big.src = im.src; big.alt = im.alt; lb.classList.add('on');
+      lb.querySelector('button').focus();
+    });
+  }
+  lb.addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+}
+</script>
+</body>
+</html>
