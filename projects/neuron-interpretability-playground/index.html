@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NeuronLab - Shriya Edukulla</title>
+<title>Neuron Interpretability and Playground - Shriya Edukulla</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -65,14 +65,14 @@ footer a{margin-right:16px}
 <div class="page proj">
 <a class="back" href="../../">← Shriya Edukulla</a>
 
-  <h1>NeuronLab: Returning to the Neuron Basis</h1>
+  <h1>Neuron Interpretability and Playground</h1>
   <span class="area">Mechanistic interpretability</span>
   <h2 class="first">Why I did this</h2>
   <p>Anthropic’s paper <a href="https://alignment.anthropic.com/2026/neuron-basis-theory/">Returning to the Neuron Basis for Interpretability</a> says that MLP neurons are more readable than people assumed. Most of them write directions that mean words and a neuron’s push keeps its meaning in later layers. If this is true, neurons are a cheap and direct way to understand and edit a model to make it behave the way we want it to?</p>
   <p>I wanted to test these claims and experiment with how modifying neurons actually affects the capability and alignment. The paper used 8B to 32B models. I was limited by compute, so I ran everything on a small open model, Qwen3-0.6B.</p>
   <p>I will be adding more feature like experimentation playground to this very shortly! And also support other models with different architectures :)</p>
   <h2>What it is</h2>
-  <p>NeuronLab is a playground for looking inside a language model one neuron at a time and running the paper’s experiments on it. Every number comes from real forward passes of the model, and every effect is compared with random neurons or random directions of the same size.</p>
+  <p>This is a playground for looking inside a language model one neuron at a time and running the paper’s experiments on it. Every number comes from real forward passes of the model, and every effect is compared with random neurons or random directions of the same size.</p>
   <h4>Method</h4>
   <ul>
     <li><b>Neuron Atlas:</b> all 86,016 neurons (28 layers × 3,072), each with its strongest contexts from 10,000 documents and the words it writes.</li>
@@ -80,12 +80,12 @@ footer a{margin-right:16px}
     <li><b>J-lens:</b> I fitted the paper’s Jacobian lens on 1,000 WikiText passages on a cloud GPU and used it to read what each neuron writes after later layers transform it, and to score how word-like every neuron is (its J-share).</li>
     <li><b>Weight editor:</b> prune or rewrite neurons in the weights, compare against the original model, and undo.</li>
   </ul>
-  <figure><button class="frame" type="button"><img src="../../img/neuronlab_microscope.jpg" alt="NeuronLab Neuron Microscope: layer 27 neuron 1551 on the prompt the eiffel tower is located in the city of, with its activation overridden and the baseline and modified predictions side by side"></button>
+  <figure><button class="frame" type="button"><img src="../../img/neuronlab_microscope.jpg" alt="Neuron Microscope: layer 27 neuron 1551 on the prompt the eiffel tower is located in the city of, with its activation overridden and the baseline and modified predictions side by side"></button>
     <figcaption>The Neuron Microscope, looking at one neuron (layer 27, neuron 1551) on “the eiffel tower is located in the city of”. I forced its value up to 2,266 at the last word, and the model’s top guess changed from “paris” to “0”, so one neuron pushed hard enough can take over the answer. Click to enlarge.</figcaption></figure>
-  <figure><button class="frame" type="button"><img src="../../img/neuronlab_weights.jpg" alt="NeuronLab Weight Editor with two active edits, a pruned neuron and a neuron scaled by 3, and prompts set up to compare the edited and original model"></button>
+  <figure><button class="frame" type="button"><img src="../../img/neuronlab_weights.jpg" alt="Weight Editor with two active edits, a pruned neuron and a neuron scaled by 3, and prompts set up to compare the edited and original model"></button>
     <figcaption>The Weight Editor. Here I removed one neuron and made the next one 3 times stronger in the model’s actual weights, then set up three prompts to compare the edited model with the original. The red banner means every page now uses the edited model until I undo it.</figcaption></figure>
   <h2>Results</h2>
-  <figure><button class="frame" type="button"><img src="../../img/neuronlab_polysemanticity.jpg" alt="NeuronLab Polysemanticity Lab, Type 1 test of layer 27 neuron 1551 on three John contexts, verdict contradicted"></button>
+  <figure><button class="frame" type="button"><img src="../../img/neuronlab_polysemanticity.jpg" alt="Polysemanticity Lab, Type 1 test of layer 27 neuron 1551 on three John contexts, verdict contradicted"></button>
     <figcaption>The Polysemanticity Lab checking if one neuron (layer 27, neuron 1551) helps predict “John” in three unrelated sentences: the Gospel, Elton John and the Beatles. Turning it off barely changed anything compared to 20 random directions, so the answer is no, it is not a “John” neuron.</figcaption></figure>
   <div class="doclinks"><a href="https://github.com/shriya1111/Neuron-interpretability">Code &amp; README</a><a href="https://github.com/shriya1111/Neuron-interpretability/blob/HEAD/docs/guide/08-lab-notebook.md">Lab notebook</a><a href="https://github.com/shriya1111/Neuron-interpretability/blob/HEAD/docs/HOW_TO_TEST.md">How to use the app</a></div>
 
