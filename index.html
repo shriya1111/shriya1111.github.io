@@ -63,24 +63,12 @@ footer a{margin-right:16px}
 @media(max-width:600px){.intro{flex-direction:column;gap:20px}.me{width:120px!important;height:120px!important;margin-top:0!important}}
 .me-wrap{position:relative;flex:none}
 .me-wrap .me{position:relative;z-index:1;display:block}
-.peek-plant{position:absolute;z-index:0;width:30%;left:4%;top:-15%;transform-origin:50% 100%;transform:translateY(70%);animation:sprout 1.4s cubic-bezier(.3,1.5,.5,1) .9s both,sway 4s ease-in-out 2.4s infinite alternate}
-@keyframes sprout{from{transform:translateY(70%) rotate(0)}to{transform:translateY(0) rotate(-14deg)}}
-@keyframes sway{from{transform:rotate(-14deg)}to{transform:rotate(-6deg)}}
-@media(prefers-reduced-motion:reduce){.peek-plant{animation:none;transform:rotate(-12deg)}}
 </style>
 </head>
 <body>
 <div class="page home">
 <header class="intro">
   <div class="me-wrap">
-<svg class="peek-plant" aria-hidden="true" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg">
-<path d="M52 140 C52 110 50 92 54 70 C57 54 54 42 50 30" fill="none" stroke="#5a9447" stroke-width="5" stroke-linecap="round"/>
-<path d="M53 78 C38 80 22 72 14 56 C32 50 48 58 53 76 Z" fill="#7cc25f" stroke="#5a9447" stroke-width="2.5" stroke-linejoin="round"/>
-<path d="M33 64 C40 66 46 70 52 76" fill="none" stroke="#5a9447" stroke-width="1.8" stroke-linecap="round"/>
-<path d="M55 60 C66 50 82 46 94 52 C86 68 70 70 56 62 Z" fill="#8fd16f" stroke="#5a9447" stroke-width="2.5" stroke-linejoin="round"/>
-<path d="M58 61 C68 58 76 56 84 55" fill="none" stroke="#5a9447" stroke-width="1.8" stroke-linecap="round"/>
-<path d="M50 32 C42 26 38 16 40 6 C50 10 54 20 51 31 Z" fill="#9edb7e" stroke="#5a9447" stroke-width="2.5" stroke-linejoin="round"/>
-</svg>
     <img class="me" src="img/shriya.jpg" alt="Shriya Edukulla" width="200" height="200">
   </div>
   <div class="intro-text">
