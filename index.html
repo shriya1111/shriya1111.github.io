@@ -58,6 +58,9 @@ footer a{margin-right:16px}
 .cols2{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:64px}
 .col-right .index li{margin-bottom:18px}
 @media(max-width:820px){.cols2{grid-template-columns:minmax(0,1fr);gap:0}}
+.intro{display:flex;align-items:flex-start;gap:36px}
+.me{width:200px;height:200px;border-radius:50%;object-fit:cover;flex:none}
+@media(max-width:600px){.intro{flex-direction:column;gap:20px}.me{width:120px!important;height:120px!important;margin-top:0!important}}
 </style>
 </head>
 <body>
@@ -80,11 +83,14 @@ footer a{margin-right:16px}
 <path d="M384 178 Q388 162 372 146" fill="none" stroke="#9cbfe0" stroke-width="2" stroke-linecap="round"/><circle cx="371" cy="145" r="4" fill="#f4f8fc" stroke="#9cbfe0" stroke-width="1.6"/>
 <path d="M306 214 l-2 6 M322 214 l0 6 M374 214 l0 6 M388 214 l2 6" fill="none" stroke="#9cbfe0" stroke-width="1.6" stroke-linecap="round"/>
 </g></svg></div>
-<header>
+<header class="intro">
+  <img class="me" src="img/shriya.jpg" alt="Shriya Edukulla" width="200" height="200">
+  <div class="intro-text">
   <h1>Shriya Edukulla</h1>
   <p class="sub">Working on AI safety to help make RSI safe for humanity.</p>
   <p class="muted">Senior Member of Technical Staff at Salesforce, agent infrastructure. B.S. Computer Science, Georgia Tech (AI / Security).</p>
   <div class="contact"><a href="https://x.com/shriyaedu">X</a><a href="https://linkedin.com/in/shriyaedukulla">LinkedIn</a><span class="muted">shriyae3@gmail.com</span></div>
+</div>
 </header>
 
 <div class="cols2">
@@ -145,6 +151,13 @@ footer a{margin-right:16px}
   }
   lb.addEventListener('click', close);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+}
+</script>
+<script>
+{
+  const t=document.querySelector('.intro-text'), i=document.querySelector('.me');
+  const fit=()=>{ if(innerWidth<=600) return; const h1=t.querySelector('h1'), c=t.querySelector('.contact'); if(!h1||!c) return; const top=h1.getBoundingClientRect().top, bot=c.getBoundingClientRect().bottom, h=Math.round(bot-top); if(h<=0) return; i.style.width=i.style.height=h+'px'; i.style.marginTop=Math.round(top-t.getBoundingClientRect().top)+'px'; };
+  new ResizeObserver(fit).observe(t); addEventListener('resize',fit); fit();
 }
 </script>
 </body>
