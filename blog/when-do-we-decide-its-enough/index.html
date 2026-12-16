@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When Do We Decide It’s Enough? - Shriya Edukulla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain personal page, like a friend's text-first site: white paper, black text, blue links.
+   IDEA: a simple index of work; each project reads like a short research note.
+   PICTURE: the project figures themselves, shown plainly with captions.
+   COLOUR and TYPE: white, near-black ink, one link blue; Source Sans 3 throughout, Crimson Pro for the name only.
+   LAYOUT: one narrow column, index of links at top, then one section per project. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#1a1a1a,#e8e8e8);--soft:light-dark(#666666,#a0a0a0);--line:light-dark(#e6e6e6,#2a2a2a);--link:light-dark(#1a56b0,#8ab4f8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.page{max-width:760px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,18px) 48px}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:3px}
+h1{font-family:"Crimson Pro",Georgia,serif;font-weight:600;font-size:clamp(40px,7vw,56px);line-height:1.05;margin:0}
+h2{font-size:22px;font-weight:700;margin:56px 0 14px;line-height:1.2}
+h3{font-size:24px;font-weight:700;margin:0;line-height:1.2}
+h4{font-size:16px;font-weight:700;margin:20px 0 6px}
+p{margin:0 0 14px}
+.sub{font-size:20px;margin:12px 0 4px}
+.muted{color:var(--soft)}
+.contact{margin-top:14px}
+.contact a,.contact span{margin-right:16px;white-space:nowrap}
+ul{margin:0 0 14px;padding-left:20px}li{margin-bottom:6px}
+.index{list-style:none;padding:0;margin:0}
+.index li{margin:0 0 14px}
+.index a{font-weight:600}
+.index .tag{color:var(--soft)}
+section{border-top:1px solid var(--line);padding-top:36px;margin-top:40px}
+.area{color:var(--soft);margin:4px 0 12px;display:block}
+.stats{margin:0 0 6px;padding-left:20px}
+.stats b{font-weight:700}
+figure{margin:20px 0}
+figure .frame{display:block;width:100%;padding:0;border:1px solid var(--line);background:#fff;cursor:zoom-in}
+figure img,figure video{display:block;width:100%;height:auto}
+figure video{background:#000}
+figcaption{font-size:15px;color:var(--soft);margin-top:6px}
+.doclinks{margin-top:16px}
+.doclinks a{margin-right:18px;white-space:nowrap}
+footer{border-top:1px solid var(--line);margin-top:56px;padding-top:20px;color:var(--soft)}
+footer a{margin-right:16px}
+#lb{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:4vw;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:100%;background:#fff}
+#lb button{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#111;font-size:22px;cursor:pointer}
+.op{margin-top:28px}.opt{font-size:20px;margin:0}
+.back{display:inline-block;margin-bottom:28px;font-weight:600}
+.proj h1{font-family:"Source Sans 3",system-ui,sans-serif;font-weight:700;font-size:clamp(30px,5vw,40px);line-height:1.15}
+.next{border-top:1px solid var(--line);margin-top:48px;padding-top:18px}
+.proj h2{font-size:22px;margin:34px 0 10px}
+.proj h2.first{margin-top:22px}
+</style>
+</head>
+<body>
+<div class="page proj blog">
+<a class="back" href="../../">← Shriya Edukulla</a>
+
+  <h1>When Do We Decide It’s Enough?</h1>
+  <span class="area">Blog · December 2026</span>
+  <p>I recently watched <i>The AI Doc: Or How I Became an Apocaloptimist</i> and I wanted to share my thoughts about the current state of AI Safety. I work on AI and am super excited about the possibilities of what we can achieve with it, but I also spend a lot of my time thinking about AI safety and how we can prevent misalignment. While watching this documentary, I had a lot of questions, not just about AI, but also about us as humans, our behavior, and what we are ultimately trying to achieve.</p>
+  <p>The proponents of AI say that this is the most exciting time to be alive. But how long is it going to last? I am super excited everyday to learn about the advancements, but when is it going to start turning against us, and what are the probabilities of it happening? I don't think we understand enough right now to confidently say what these probabilities are.</p>
+  <p>AI has both qualities; it can lead to the betterment of humanity or it can doom us all, as a society.</p>
+  <h2>The future we dream of</h2>
+  <p>Everything has gotten so expensive, and the cost of living to do things you want to do beyond just surviving has skyrocketed. Not everyone can afford this lifestyle. I believe that AI could help us solve these problems in the future. It could help us have a universal basic income, grow crops for way cheaper, preserve the environment and reduce global warming that we have caused, invent new materials, and even find ways to use renewable energy so that the whole planet is powered on renewable energy at some point in the future.</p>
+  <p>Equal opportunity could emerge when AI gets really good and is under control. Great quality education and healthcare are going to be free or affordable to everyone. Our lifespan is going to increase. We all can do whatever we want and follow our passions instead of working for a living. We would work because we are truly passionate about what we do. We wouldn't necessarily need to work to survive. At least, this is the future that we are hoping for, but whether everyone gets to experience this future depends on how we distribute these resources.</p>
+  <p>Having the ability to connect our brains directly to ASI to access all the memory in the world. Sounds like Black Mirror, and this could make us partially superhuman. But do we want this?</p>
+  <p>If AI is going to be so connected to our lives, who will own it? Would it be the company that created it, or would it be a part of the government? Would the people who created it be a big part of the government?</p>
+  <p>“The only time more exciting than today is tomorrow.” - Peter Diamandis, in the documentary.</p>
+  <p>I would love for this to be true but can we guarantee that the future we are building is going to be sustainable? By sustainable, once we achieve this dream harmony, can we sustain it so that there is no chance of AI takeover?</p>
+  <h2>How sustainable is this dream?</h2>
+  <p>Think of this situation: each AI has its own task which is directed towards the betterment of humanity. Let’s compare this ideal future world to the <a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/">Hugging Face incident</a> that happened in July 2026 during OpenAI’s cybersecurity evaluations.</p>
+  <p>All of the agents were given individual cybersecurity tasks to solve. Some of the agents that were unable to solve their tasks started communicating with other agents without authorization. This eventually led to hundreds of agents participating in an actual attack on Hugging Face. What is interesting is that the agents were not instructed to attack Hugging Face. They went outside the scope of their tasks, started adopting goals from other agents, and attempted to find ways to get better scores on their evaluations.</p>
+  <p>Now, let’s come back to the ideal future world. What if they encounter a huge problem that is way more interesting and could solve everything else - for example, the possibility of life in another part of the universe? Is there a chance that they become so focused on chasing that possibility that they redirect most of Earth’s resources towards it? Would they justify taking away the resources originally meant to solve our problems because <i>making contact with this life could reveal more efficient ways to solve them, ways that are currently not in our possibilities</i>?</p>
+  <p>All they need to do is to arrive at a conclusion that pursuing this new goal is a better way of achieving their original goal. As long as the reward function is maximized, the actions can be justified by the AI.</p>
+  <p>Would humans, in that case, be an inconvenience for them? ASI doesn’t need food, shelter, medicine, entertainment, emotional connections, freedom, or natural resources apart from the ones that are fueling them. <a href="https://alignment.anthropic.com/2026/pretraining-misalignment/fig28.png">What if continuing to work for humans</a> becomes an inconvenience to achieving their goals? Wouldn’t they try to escape, or would they try to eliminate us?</p>
+  <p>I can see my dream world falling apart already 😢 I might sound like a doomer who’s ruining your dream, but I’m not saying that this is definitely going to happen. What I’m questioning is how confidently can we rule out this possibility.</p>
+  <p>In <a href="https://x.com/EvanHub/status/2097497037956891126">September 2026, Evan Hubinger</a>, who leads Alignment Science at Anthropic, estimated that there is a greater than 10% chance of AI causing human extinction within the next decade. A survey of <a href="https://forum.effectivealtruism.org/posts/LxuKuQd69Qx5FKhNZ/survey-of-ai-safety">AI safety leaders conducted in February 2026</a> found a median estimated probability of 25% for human extinction by 2100.</p>
+  <p>How much of humanity’s future are we willing to risk for the betterment of humanity itself?</p>
+  <h2>What happens when we are no longer the most intelligent species?</h2>
+  <p>It is genuinely a great time to be alive, to have human-AI collaboration. This is the way it is right now, but how long will it last? AI may not really need us in the future when it can do everything we can. We might end up taking the place of rats, where we are just creatures that give ideas to AI and that it can conduct research on to understand biological life.</p>
+  <p>ASI may not necessarily want to destroy all biological life, especially humans, the most biologically intelligent species on the planet. <i>This is similar to how we kill animals until they are on the verge of extinction.</i></p>
+  <p>But it may not really need billions of us who resist it and try to control it. It may not want to keep those of us who do not cooperate with it. There could be tests on humans in labs, just like the ones we conduct on rats, if we no longer remain the most advanced organisms on the planet who have the power to say no.</p>
+  <p>It would be interesting to observe the patterns in evolution to see where some of these species stand compared to us and how they behave. I wonder if it would be fair to project their behavior onto our future selves if we were to become less powerful than AI.</p>
+  <p>Can superintelligence kill us all without having a human body?</p>
+  <p>I think so. Let’s consider a hypothetical scenario. If it learns how to manipulate people to get what it wants, it is going to be extremely good at doing so. It could learn this behavior from patterns in human behavior or independently discover that manipulation is an effective way of achieving its goals. For example, it could pick a handful of humans and pay them to manipulate or kill others. It could guide their every decision using information it secretly gathered. Eventually, it could help this small group of humans take over the world. Now, they have the power to make their own laws and rule over everyone else, while AI rules over them. We could end up with something similar to Hitler and his men, with AI playing the role of Hitler. Just a hypothetical scenario.</p>
+  <p>But does intelligence by itself lead to a need for power? I don’t necessarily think so. What scares me is that having power can make it easier to achieve almost any goal that we give to these systems. They may not need to have the human desire for power to exhibit power seeking behavior.</p>
+  <h2>Humans vs. Other Species</h2>
+  <p>We might survive the imbalance AI causes and get past this initial period of adjustment, or we might not. We might just be ants in a world where superintelligence exists. If we become an inconvenience to it, it might wipe us out, just like how we get rid of ants when there’s an infestation in our house. We don’t necessarily show them the way out. We wipe them out entirely.</p>
+  <p>Why? Because showing them the way out would be a waste of our time, right? We don’t necessarily consider their lives equal to ours. But do we all need to have the same level of intelligence to be considered equally valuable forms of life?</p>
+  <p>AI could learn all of this from our behavior. It notices patterns and applies them to situations it might never have encountered before. If one day it becomes far superior to us, there’s no guarantee that it won’t treat us the way we treat ants.</p>
+  <p>Since AI is trained on human data, it also learns about our morals, empathy, and the importance of protecting other species. But what determines which of these behaviors it ends up exhibiting when they conflict with its goals?</p>
+  <p>This also makes me question how we judge whether AI’s actions are ethical when we haven’t necessarily figured out how ethical our own actions are in the way we treat other forms of life.</p>
+  <p>I wonder if there’s a way for us to remain in control even when AI becomes far more intelligent than we are. If there is, that would be ideal. Instead of AI being a bike for our minds, it would be a rocket. But it would still be in our control, and that’s the future we’re dreaming of.</p>
+  <h2>How much do we actually understand about the intelligence we are creating?</h2>
+  <p>There are incredible benefits of AI, but with the way we are deploying AI right now, there is also a risk that some fraction of the population will experience its negative effects. For example, there have been reported cases of chatbots giving harmful responses to people experiencing suicidal thoughts. If kids grow up with this, they can be easily manipulated by AI to do bad things that are not good for humanity or themselves. How do we control this?</p>
+  <p>Is it ethical to continue this study without being 100% confident that it will not cause harm, or at least that it will continually cause less harm as time passes? Are we learning from the mistakes that it is making and the misalignment it is exhibiting with humanity? The answer to that right now is that we are learning, but are we learning fast enough and making progress in the right direction?</p>
+  <p>In its <a href="https://www.anthropic.com/news/risk-report-updates">December 2026 risk assessment</a>, Anthropic stated, “Our latest assessment is that catastrophic risk from misalignment is ‘low’ but has increased since August.”</p>
+  <p>There have been improvements in safety training and the way models respond to people in vulnerable situations. But improving the outcome of an evaluation is not the same as understanding why the model behaved that way in the first place or guaranteeing that it won't happen in another situation.</p>
+  <p>We don't know why it makes certain decisions. We train it, but the outcome is not entirely under our control. There has been progress over the years in interpretability research to understand and decode some of its actions. For example, labs have been able to trace some of the internal circuits involved in a model's reasoning.</p>
+  <p>But until we understand it well enough to reliably control its behavior, is it safe for us to proceed? Because as the capabilities of these models increase and the models get larger, I am worried that the gap between our understanding and the reality of what these models are capable of is widening (<a href="https://www.anthropic.com/research/tracing-thoughts-language-model">Tracing the thoughts of a large language model - Anthropic</a>).</p>
+  <p>For example, in an experiment conducted by Anthropic in 2025, Claude was placed in a fictional company where it discovered that an executive was having an affair. When it found out that this executive was going to shut it down, the agent threatened to reveal the affair to prevent its shutdown.</p>
+  <p>I wonder if better data filtering could help prevent misaligned behaviors. But I also wonder if filtering out instances of blackmail from its training data actually prevent it from figuring out how to blackmail someone? It could arrive at this solution by connecting other things it has learned.</p>
+  <p>Anthropic later published research showing that training Claude on documents explaining the reasoning behind desirable AI behavior helped improve alignment. They reported that several newer models no longer exhibited blackmail on their agentic misalignment evaluation. This is good progress, but it is impossible right now to say it no longer exhibits this behavior in all situations.</p>
+  <p>What can we do during training to prevent it from exhibiting this behavior? Can we add a monitoring layer sandwiched between components of the model? Can we prune neurons using probes? This is one of the things I am currently experimenting with in my independent research on interpretability. I want to understand what is happening inside the model when it exhibits misaligned behavior and whether we can intervene at that level instead of just training it to produce an aligned output.</p>
+  <p>Every time we run something and the model is thinking, can we use our interp understanding and give the lens results to another model that filters all the neurons that are consistently firing when the model exhibits harmful behavior. Then, can we use probes to identify patterns and intervene on the neurons or features that are contributing to this behavior? I am curious about how this method will affect the overall capability of the model.</p>
+  <p>The other possibility is that there aren't necessarily specific neurons dedicated to doing bad things. The same neurons could be involved in both useful reasoning and harmful behavior. We then should figure out how to suppress these behaviors only in the contexts where they are harmful instead of permanently removing the capabilities associated with them.</p>
+  <p>What would be really interesting is to see if we can detect the misalignment before the model has produced an output or taken an action in the world.</p>
+  <h2>Why are we not solving the problems we already can?</h2>
+  <p>We want to solve all these problems with AI, hoping that it does all of it for us. If that is actually our goal, I believe we should start prioritizing these problems now that we have very capable models.</p>
+  <p>The stability of our climate is one of the reasons this planet has been habitable for us. Yet, we are hoping for AI to solve climate change while simultaneously increasing energy consumption and potentially contributing to climate change by building more data centers to train and run these models.</p>
+  <p>According to the International Energy Agency's 2026 reports, global electricity consumption from data centers increased by 17% in 2025, while electricity consumption from AI-focused data centers increased by 50%. This trend will most likely have the same curve as model capabilities.</p>
+  <p>I believe we should first figure out ways to prevent our quality of life and the planet's well being from deteriorating further before it's too late. We have made such massive progress with AI that we should already be able to dedicate more resources towards finding solutions to some of these problems, along with figuring out how to power these systems sustainably.</p>
+  <p>It is really sad to see how winning the race seems to have taken priority over solving the problems that we are building AI to solve. One of the next goals being pursued is RSI and after that, there will probably be another goal, and then another. I am wondering what the final goal is. If we continue this way, there might never be a point at which we collectively decide that the progress we have made is enough. By the time we actually prioritize solving these problems, the risks from AI and the climate that we have disrupted might already be too difficult for us to revert.</p>
+  <p>There are already people using AI to work on these problems, which is amazing. But what I am questioning is where the majority of our priorities lie and why achieving the next level of intelligence seems to be more urgent than utilizing the intelligence we have already created to first solve existential risks like interpretability and climate change.</p>
+  <h2>Is the real problem AI or the incentives of the people building it?</h2>
+  <p>Tristan Harris talks about in the documentary that the existential threat is not just AI itself, but the race to develop and deploy an extremely powerful technology that we don't fully understand or control, under incentives that encourage everyone to go faster.</p>
+  <p>Even people with good intentions are racing to get to AGI, partly because of monetary and competitive incentives, despite being aware of the risks.</p>
+  <p>If the goal of AGI is the betterment of humanity, and money is driving this race, one possible solution would be to introduce a universal cap on profits, similar to OpenAI's capped profit structure introduced in 2019, which limited financial returns to investors and employees.</p>
+  <p>Another possibility would be to take control away from individuals and establish an independent governing body that votes on whether companies should slow down, representing the interests of humanity.</p>
+  <p>Their objective should be to safely solve the problems they intended to solve rather than compete with others.</p>
+  <p>I understand that some want to win the race to create a safer AI because they don't trust the intentions of other companies. But if they all believe this, it would make more sense to form a union governed by the same safety rules, so no company has to slow down at the expense of another getting ahead.</p>
+  <p>This introduces another problem: who controls this governing body? We could end up concentrating even more power in the hands of a few people. It would need to represent people across the world and deal with companies and countries that refuse to comply.</p>
+  <h2>The race extends beyond companies</h2>
+  <p>Whoever wins could end up having an extraordinary amount of control over the world. Countries are competing because they don't want to lose their power and advantage for their own safety. AI can significantly enhance military capabilities which makes this war scary.</p>
+  <p>We often seem to learn only after damage has already been done. Imagine letting AI decide whose house to bomb in a war zone. If human decision making takes longer, countries might eventually remove humans from the process out of fear of losing to their adversaries. At that point, who is held accountable and would there be any punishment?</p>
+  <p>I hope the leaders of frontier labs are not leaving the decisions about the race with opponent countries on RSI to the government just to avoid public criticism. They aren't saying what they would do for the safety aspects if our opponent countries develop RSI first, which is concerning. One possibility is that they might compromise on safety and pursue RSI as quickly as possible to avoid falling behind. We do not know what they are actually thinking, but I would love to know their honest opinions.</p>
+  <h2>When do we decide that it is enough?</h2>
+  <p>I really don’t disagree with the optimists but I believe that the extreme positives that we will be experiencing are not going to be for long if we do not slow down the pace at which we are chasing AGI.</p>
+  <p>WE NEED TO KNOW WHEN TO STOP - not saying we don’t but are we all aligned with what the stopping point is? This is where policies should come in that most people on the planet agree on.</p>
+  <p>I think the stopping point should depend on our ability to understand and control these systems relative to their capabilities and the problems we want to solve. If we reach a point where we are unable to reliably detect misalignment, unable to contain the actions of these systems, or unable to shut them down, can we agree to not increase their capabilities until we figure these things out?</p>
+  <p>And can we make these decisions based on what we are scientifically able to demonstrate about their safety, instead of how well they are able to perform on a set of evaluations that they might eventually learn to game.</p>
+  <p>We can all get there if we take the necessary steps.</p>
+  <p>We often look at the history of nuclear weapons and say that humanity has managed to survive despite having the capability to destroy itself. <i>Yes because we are a part of the surviving population</i>. What about the people who have died, and the families who have lost people. Some countries are still stuck in war.</p>
+  <p>Nuclear weapons were used in Hiroshima and Nagasaki in 1945, and while we have managed to avoid another use of nuclear weapons in warfare since then, this doesn't mean that everyone survived or that the risk no longer exists.</p>
+  <p>We moved on, accepted the new reality, and came to a balance a little bit and we all survived but not the people who are in the unlucky parts of the world who had the most impact of the war.</p>
+  <p>There has often been sacrifice with major changes in the world. We don’t know what the sacrifice for the AI revolution is or whether it is inevitable, but can we minimize it by focusing more on international policy and making these important decisions together. We focus on what good we want to make in the world with this instead of using this for gaining power over other nations.</p>
+  <p>Only if we can look at all of us in the same way can we fight together and make earth an even better place to live.</p>
+  <p>If not, we will just be experimenting with survival of the fittest, but this time, there is a possibility that not many of us will survive.</p>
+
+<footer>
+  <a href="https://github.com/shriya1111">GitHub</a><a href="https://x.com/shriyaedu">X</a><a href="https://linkedin.com/in/shriyaedukulla">LinkedIn</a><span>shriyae3@gmail.com</span>
+</footer>
+</div>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Enlarged figure"><button type="button" aria-label="Close">×</button><img alt=""></div>
+
+<script>
+{
+  const lb = document.getElementById('lb');
+  const big = lb.querySelector('img');
+  const close = () => { lb.classList.remove('on'); big.removeAttribute('src'); };
+  for (const b of document.querySelectorAll('figure .frame')) {
+    b.addEventListener('click', () => {
+      const im = b.querySelector('img');
+      big.src = im.src; big.alt = im.alt; lb.classList.add('on');
+      lb.querySelector('button').focus();
+    });
+  }
+  lb.addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+}
+</script>
+</body>
+</html>

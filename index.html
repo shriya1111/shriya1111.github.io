@@ -54,15 +54,19 @@ footer a{margin-right:16px}
 #lb img{max-width:100%;max-height:100%;background:#fff}
 #lb button{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#111;font-size:22px;cursor:pointer}
 .op{margin-top:28px}.opt{font-size:20px;margin:0}
+.page.home{max-width:1100px}
+.cols2{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:64px}
+.col-right .index li{margin-bottom:18px}
+@media(max-width:820px){.cols2{grid-template-columns:minmax(0,1fr);gap:0}}
 </style>
 </head>
 <body>
-<div class="page">
+<div class="page home">
 <style>
-#sky-friend{position:fixed;bottom:0;left:calc((100vw - 760px) / 4);width:60px;margin-left:-30px;transform:translateY(110%);pointer-events:none;z-index:1;animation:sky-rise 9s ease-in-out .6s 1 forwards}
+#sky-friend{position:fixed;bottom:0;left:calc((100vw - 1100px) / 4);width:60px;margin-left:-30px;transform:translateY(110%);pointer-events:none;z-index:1;animation:sky-rise 9s ease-in-out .6s 1 forwards}
 #sky-friend svg{display:block;width:100%;height:auto}
 @keyframes sky-rise{from{transform:translateY(110%)}to{transform:translateY(calc(-100vh - 110%))}}
-@media (max-width:900px),(prefers-reduced-motion:reduce){#sky-friend{display:none}}
+@media (max-width:1240px),(prefers-reduced-motion:reduce){#sky-friend{display:none}}
 </style>
 <div id="sky-friend" aria-hidden="true"><svg viewBox="280 86 140 140" xmlns="http://www.w3.org/2000/svg">
 <g><animateTransform attributeName="transform" type="rotate" values="-4 344 185; 4 344 185; -4 344 185" dur="2.4s" repeatCount="indefinite"/>
@@ -83,6 +87,8 @@ footer a{margin-right:16px}
   <div class="contact"><a href="https://x.com/shriyaedu">X</a><a href="https://linkedin.com/in/shriyaedukulla">LinkedIn</a><span class="muted">shriyae3@gmail.com</span></div>
 </header>
 
+<div class="cols2">
+<div class="col-left">
 <h2>AI safety research</h2>
 <ul class="index">
   <li><a href="projects/neuron-interpretability-playground/">Neuron Interpretability and Playground</a><br>Do single neurons in a language model mean something? Testing Anthropic’s neuron-basis paper on a small model. <span class="tag">Mechanistic interpretability</span></li>
@@ -109,11 +115,14 @@ footer a{margin-right:16px}
   <li><a href="projects/jacket-connect/">Jacket Connect</a><br>Connecting Georgia Tech underclassmen with student mentors. <span class="tag">Web app</span></li>
   <li><a href="projects/mapable/">Mapable</a><br>Routes planned for least effort instead of least time. <span class="tag">Maps &amp; routing</span></li>
 </ul>
-
-
-
-
-
+</div>
+<div class="col-right">
+<h2>Blogs</h2>
+<ul class="index">
+  <li><a href="blog/when-do-we-decide-its-enough/">When Do We Decide It’s Enough?</a><br>How long can the most exciting time to be alive last and when do we decide that it is enough? <span class="tag">December 2026</span></li>
+</ul>
+</div>
+</div>
 
 <footer>
   <a href="https://github.com/shriya1111">GitHub</a><a href="https://x.com/shriyaedu">X</a><a href="https://linkedin.com/in/shriyaedukulla">LinkedIn</a><span>shriyae3@gmail.com</span>
